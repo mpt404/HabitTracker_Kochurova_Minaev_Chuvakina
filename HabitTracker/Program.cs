@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HabitTracker.AppForms;
+using HabitTracker.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +18,11 @@ namespace HabitTracker
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            // Запуск напоминания
+            ReminderService.Start();
+            Application.Run(new LoginForm());
+
+            ReminderService.Stop();
         }
     }
 }
